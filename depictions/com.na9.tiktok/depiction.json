@@ -22,7 +22,7 @@
         },
         {
           "class": "DepictionSubheaderView",
-          "title": "v1.0  •  1.2 MB  •  Tweaks",
+          "title": "v1.0.1  •  1.2 MB  •  Tweaks",
           "useBoldText": false
         },
         {
@@ -45,7 +45,7 @@
         {
           "class": "DepictionTableTextView",
           "title": "🔢  Version",
-          "text": "1.0"
+          "text": "1.0.1"
         },
         {
           "class": "DepictionTableTextView",
