@@ -1654,6 +1654,27 @@ Icon: file:///Library/Application Support/Watusi/Resources.bundle/Settings.bundl
 SileoDepiction: https://bekes-505.github.io/plus/depictions/com.fouadraheb.watusi/depiction.json
 Depiction: https://bekes-505.github.io/plus/depictions/com.fouadraheb.watusi/index.html
 
+Package: com.fpt.mousetrap
+Architecture: iphoneos-arm64
+Version: 1.1.1
+Section: Tweaks
+Maintainer: Frozen Penguin <frozenpenguint@gmail.com>
+Installed-Size: 1391
+Depends: mobilesubstrate, preferenceloader, firmware (>= 15.0)
+Filename: ./debs/com.fpt.mousetrap_1.1.1_iphoneos-arm64.deb
+Size: 596256
+MD5sum: 2ed6e854f253f4728edc35a62641e629
+SHA1: 9ded1011e364ca2706db1fa1473ffd3f9d5a9154
+SHA256: edc3d05b93c46329f4fff6dff84f9d15c8e101b470bce9dadcb3353c3f15969e
+SHA512: 066f5a6ae3a00774ec591db0e5d48d85696acc77a5ee7fffa9a35bb57b195572de17064b638b0a8ad3f21844c13e36687f674682839aa37a699277ad3e267ee8
+Description: Show someone a photo. If they swipe past it, say cheese!
+Tag: compatible_min::ios12.0
+Author: Frozen Penguin <frozenpenguint@gmail.com>
+Name: Mousetrap
+Icon: https://img.chariz.cloud/icon/mousetrap/icon@3x.png
+SileoDepiction: https://bekes-505.github.io/plus/depictions/com.fpt.mousetrap/depiction.json
+Depiction: https://bekes-505.github.io/plus/depictions/com.fpt.mousetrap/index.html
+
 Package: com.gabrielsiu.stickynote
 Architecture: iphoneos-arm64
 Version: 1.1.1
@@ -4095,6 +4116,25 @@ Author: Netskao
 SileoDepiction: https://bekes-505.github.io/plus/depictions/xyz.cypwn.flexlist/depiction.json
 Depiction: https://bekes-505.github.io/plus/depictions/xyz.cypwn.flexlist/index.html
 
+Package: xyz.cypwn.ghostlocation
+Architecture: iphoneos-arm64
+Version: 0.3.1~securitypreview1k
+Section: Utilities
+Maintainer: CyPwn
+Depends: firmware (>= 15.0)
+Conflicts: com.mohamedjj.ghostlocation
+Filename: ./debs/xyz.cypwn.ghostlocation_0.3.1~securitypreview1k_iphoneos-arm64.deb
+Size: 40578
+MD5sum: 4d31fe8a204b351dfe68b6164f66a9c5
+SHA1: 1bd80a0f3b8ba84c949a3a3a166c79b9f2ba09e7
+SHA256: 7536264924ceff761a7f2c2fd0c8ccbdfb25b7857ed2ba497713cfb4d14be893
+SHA512: de7f2aaf2cbd19d7ef51cb7505c852660f7b005250a36c8299c2e1a2fddcb4904fb3bf39942e51314784243034ebff34f5c0887e1e4d77e472e9e8399b4c7b53
+Description: iPhone location simulation for compatible jailbroken devices.
+Icon: https://repo.cypwn.xyz/packages/GhostLocation-Rootless/icon.png
+Name: GhostLocation
+SileoDepiction: https://bekes-505.github.io/plus/depictions/xyz.cypwn.ghostlocation/depiction.json
+Depiction: https://bekes-505.github.io/plus/depictions/xyz.cypwn.ghostlocation/index.html
+
 Package: xyz.cypwn.ikeywi4
 Architecture: iphoneos-arm64
 Version: 4.2.1
@@ -4560,6 +4600,26 @@ SHA512: f5f7e1e6d7eb722a68e00da0de1d31ff7b0a416aec9fb094e3ee7714ad3e0c13d8cc63ae
 Description: Record your phone calls like never before.
 Icon: https://repo.cypwn.xyz/packages/TrollRecorderJB-Rootless/icon.png
 Name: TrollRecorder JB
+Author: Lessica
+SileoDepiction: https://bekes-505.github.io/plus/depictions/xyz.cypwn.trapp/depiction.json
+Depiction: https://bekes-505.github.io/plus/depictions/xyz.cypwn.trapp/index.html
+
+Package: xyz.cypwn.trapp
+Architecture: iphoneos-arm64
+Version: 4.8.2-3712k
+Section: Applications
+Maintainer: CyPwn
+Depends: firmware (>= 15.0), mobilesubstrate, com.opa334.libsandy
+Conflicts: wiki.qaq.trapp.jb
+Filename: ./debs/xyz.cypwn.trapp_4.8.2-3712k_iphoneos-arm64.deb
+Size: 23376990
+MD5sum: 9e4852f6274d3adb56ae1698525a0690
+SHA1: 59529ca3377b9b1de2895dfe1f906bc02b0a1981
+SHA256: a5ae48f611ec653f6a633356c9aebf56ab60c9ab950737d16a7ce53c5a2574d1
+SHA512: 4cebf8b62648825a47b8c15ec1b6e609b971ee403e4467b6f35d0a6b48ab54e2eaf2fdcf2609fcc2602fb7abb4776ba2b9d89853d0931c121079285586374674
+Description: Record your phone calls like never before.
+Icon: https://repo.cypwn.xyz/packages/TrollRecorderJB-Rootless/icon.png
+Name: TrollRecorder JB
 Author: Lessica
 SileoDepiction: https://bekes-505.github.io/plus/depictions/xyz.cypwn.trapp/depiction.json
 Depiction: https://bekes-505.github.io/plus/depictions/xyz.cypwn.trapp/index.html

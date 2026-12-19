@@ -17,12 +17,12 @@
         },
         {
           "class": "DepictionHeaderView",
-          "title": "TrollRecorder JB",
+          "title": "TrollRecorder JB",
           "useBoldText": true
         },
         {
           "class": "DepictionSubheaderView",
-          "title": "v4.8-3683k  •  22.2 MB  •  Applications",
+          "title": "v4.8.2-3712k  •  22.3 MB  •  Applications",
           "useBoldText": false
         },
         {
@@ -45,12 +45,12 @@
         {
           "class": "DepictionTableTextView",
           "title": "🔢  Version",
-          "text": "4.8-3683k"
+          "text": "4.8.2-3712k"
         },
         {
           "class": "DepictionTableTextView",
           "title": "💾  Size",
-          "text": "22.2 MB"
+          "text": "22.3 MB"
         },
         {
           "class": "DepictionTableTextView",
