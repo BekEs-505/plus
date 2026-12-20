@@ -3,44 +3,52 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>BEKES. — Repo Builder</title>
+<link rel="icon" type="image/png" href="https://i.imgur.com/2wbjIOh.png">
+<title>REKES — منشئ مستودعات Sileo</title>
 <style>
 /* ═══════════════════════════════════════════════════════════
-   BEKES. — Design System
+   REKES — Design System v3
    ═══════════════════════════════════════════════════════════ */
 :root{
-  --bg:#050505;
-  --bg-card:#0b0b0b;
-  --bg-elevated:#141414;
-  --bg-hover:#1a1a1a;
+  --bg:#070710;
+  --bg-card:rgba(255,255,255,0.035);
+  --bg-card-hover:rgba(255,255,255,0.06);
+  --bg-elevated:rgba(255,255,255,0.05);
+  --bg-input:rgba(255,255,255,0.04);
   --text:#ffffff;
-  --text-2:rgba(255,255,255,.55);
-  --text-3:rgba(255,255,255,.28);
-  --accent:#5AC8FA;
-  --accent-dim:rgba(90,200,250,.4);
-  --border:rgba(255,255,255,.07);
-  --border-bright:rgba(255,255,255,.14);
-  --success:#30d158;
-  --error:#ff453a;
-  --warn:#ffd60a;
-  --mono:ui-monospace,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace;
-  --sans:-apple-system,BlinkMacSystemFont,'SF Pro Display','Inter','Segoe UI',Roboto,sans-serif;
-  --radius:4px;
+  --text-2:rgba(255,255,255,0.62);
+  --text-3:rgba(255,255,255,0.34);
+  --border:rgba(255,255,255,0.09);
+  --border-bright:rgba(255,255,255,0.18);
+  --accent-violet:#7c3aed;
+  --accent-cyan:#06b6d4;
+  --accent-purple:#a855f7;
+  --success:#10b981;
+  --error:#ef4444;
+  --warn:#f59e0b;
+  --gradient-main:linear-gradient(135deg,#7c3aed 0%,#a855f7 35%,#06b6d4 100%);
+  --gradient-btn:linear-gradient(135deg,#7c3aed 0%,#a855f7 100%);
+  --gradient-success:linear-gradient(135deg,#10b981 0%,#06b6d4 100%);
+  --gradient-danger:linear-gradient(135deg,#ef4444 0%,#f97316 100%);
+  --radius-sm:10px;
+  --radius:16px;
+  --radius-lg:22px;
+  --sans:-apple-system,BlinkMacSystemFont,'SF Pro Display','SF Arabic','Inter','Segoe UI',Roboto,sans-serif;
+  --mono:ui-monospace,'SF Mono',Menlo,Consolas,monospace;
 }
 
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-
 html,body{height:100%}
 
 body{
   font-family:var(--sans);
-  background-color:var(--bg);
+  background:#070710;
   background-image:
-    radial-gradient(ellipse 80% 50% at 50% 0%, rgba(90,200,250,.07), transparent 70%),
-    linear-gradient(rgba(255,255,255,.018) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255,255,255,.018) 1px, transparent 1px);
-  background-size: 100% 100%, 56px 56px, 56px 56px;
-  background-position: 0 0, 0 0, 0 0;
+    radial-gradient(ellipse 70% 55% at 50% -10%, rgba(124,58,237,.22), transparent 65%),
+    radial-gradient(ellipse 50% 40% at 85% 8%, rgba(6,182,212,.1), transparent 60%),
+    radial-gradient(ellipse 50% 40% at 15% 8%, rgba(168,85,247,.1), transparent 60%),
+    radial-gradient(ellipse 40% 60% at 50% 100%, rgba(6,182,212,.06), transparent 60%);
+  background-attachment:fixed;
   color:var(--text);
   min-height:100vh;
   padding-bottom:80px;
@@ -50,20 +58,18 @@ body{
   overflow-x:hidden;
 }
 
-/* Selection */
-::selection{background:var(--accent);color:#050505}
+::selection{background:var(--accent-violet);color:#fff}
 
-/* Scrollbar */
-::-webkit-scrollbar{width:6px;height:6px}
+::-webkit-scrollbar{width:8px;height:8px}
 ::-webkit-scrollbar-track{background:transparent}
-::-webkit-scrollbar-thumb{background:rgba(255,255,255,.1);border-radius:3px}
-::-webkit-scrollbar-thumb:hover{background:rgba(255,255,255,.2)}
+::-webkit-scrollbar-thumb{background:rgba(255,255,255,0.1);border-radius:4px}
+::-webkit-scrollbar-thumb:hover{background:rgba(255,255,255,0.2)}
 
 /* ═══════════════════════════════════════════════════════════
-   APP CONTAINER
+   APP
    ═══════════════════════════════════════════════════════════ */
 .app{
-  max-width:720px;
+  max-width:760px;
   margin:0 auto;
   padding:0 20px;
   position:relative;
@@ -73,169 +79,164 @@ body{
    HERO
    ═══════════════════════════════════════════════════════════ */
 .hero{
-  padding:56px 0 40px;
-  border-bottom:1px solid var(--border);
-  margin-bottom:44px;
+  padding:64px 0 44px;
+  text-align:center;
   position:relative;
 }
 
-.hero::after{
-  content:'';
-  position:absolute;
-  bottom:-1px;
-  left:0;
-  width:120px;
-  height:1px;
-  background:var(--accent);
-  box-shadow:0 0 12px var(--accent);
-}
-
-.hero-top{
-  display:flex;
+.hero-badge{
+  display:inline-flex;
   align-items:center;
-  gap:20px;
-  margin-bottom:28px;
+  gap:8px;
+  padding:7px 16px;
+  background:rgba(124,58,237,.12);
+  border:1px solid rgba(124,58,237,.3);
+  border-radius:100px;
+  font-size:11px;
+  font-weight:600;
+  letter-spacing:0.5px;
+  color:#c4b5fd;
+  margin-bottom:24px;
 }
 
-.hero-icon-wrap{
-  position:relative;
-  width:68px;
-  height:68px;
-  flex-shrink:0;
+.hero-badge::before{
+  content:'';
+  width:6px;
+  height:6px;
+  border-radius:50%;
+  background:#a855f7;
+  box-shadow:0 0 10px #a855f7;
 }
 
 .hero-icon{
+  width:96px;
+  height:96px;
+  margin:0 auto 24px;
+  border-radius:24px;
+  padding:3px;
+  background:var(--gradient-main);
+  box-shadow:
+    0 20px 60px rgba(124,58,237,.4),
+    0 0 80px rgba(168,85,247,.25);
+  position:relative;
+}
+
+.hero-icon-inner{
   width:100%;
   height:100%;
-  border-radius:16px;
-  border:1px solid var(--border-bright);
-  background:var(--bg-elevated);
-  object-fit:cover;
-  display:block;
-  box-shadow:
-    0 0 0 1px rgba(90,200,250,.1),
-    0 0 40px rgba(90,200,250,.18);
-  position:relative;
-  z-index:2;
-}
-
-.hero-icon-wrap::before{
-  content:'';
-  position:absolute;
-  inset:-2px;
-  border-radius:18px;
-  background:conic-gradient(from 0deg, transparent, var(--accent-dim), transparent 40%, transparent 60%, var(--accent-dim), transparent);
-  opacity:.35;
-  z-index:1;
-  pointer-events:none;
-}
-
-.hero-content{flex:1;min-width:0}
-
-.hero-eyebrow{
-  font-family:var(--mono);
-  font-size:10px;
-  letter-spacing:2.5px;
-  color:var(--accent);
-  text-transform:uppercase;
-  margin-bottom:10px;
-  font-weight:600;
+  border-radius:21px;
+  overflow:hidden;
+  background:#0d0d18;
   display:flex;
   align-items:center;
-  gap:6px;
+  justify-content:center;
 }
 
-.hero-eyebrow::before{
-  content:'';
-  width:4px;
-  height:4px;
-  background:var(--accent);
-  border-radius:50%;
-  box-shadow:0 0 8px var(--accent);
+.hero-icon img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
 }
 
 .hero-title{
-  font-size:44px;
+  font-size:52px;
   font-weight:800;
-  letter-spacing:-0.045em;
-  line-height:.95;
-  margin-bottom:8px;
+  letter-spacing:-0.04em;
+  line-height:1;
+  margin-bottom:14px;
+  background:linear-gradient(135deg,#ffffff 0%,#c4b5fd 50%,#67e8f9 100%);
+  -webkit-background-clip:text;
+  background-clip:text;
+  -webkit-text-fill-color:transparent;
+}
+
+.hero-subtitle{
+  font-size:15px;
+  color:var(--text-2);
+  font-weight:500;
+  max-width:420px;
+  margin:0 auto;
+  line-height:1.6;
+}
+
+.hero-features{
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:8px;
+  margin-top:28px;
+}
+
+.feature{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  padding:7px 14px;
+  background:rgba(255,255,255,0.04);
+  border:1px solid var(--border);
+  border-radius:100px;
+  font-size:11.5px;
+  font-weight:500;
+  color:var(--text-2);
+  transition:all .2s;
+}
+
+.feature:hover{
+  border-color:var(--border-bright);
+  background:rgba(255,255,255,0.07);
   color:var(--text);
 }
 
-.hero-title span{
-  color:var(--accent);
-  text-shadow:0 0 24px rgba(90,200,250,.5);
-}
-
-.hero-sub{
-  font-size:13px;
-  color:var(--text-2);
-  font-weight:500;
-  letter-spacing:0.005em;
-}
-
-.hero-meta{
-  display:flex;
-  gap:24px;
-  flex-wrap:wrap;
-  padding-top:22px;
-  border-top:1px solid var(--border);
-}
-
-.meta-item{
-  font-family:var(--mono);
-  font-size:9.5px;
-  letter-spacing:1.6px;
-  color:var(--text-3);
-  text-transform:uppercase;
-  font-weight:500;
-  display:flex;
-  align-items:center;
-  gap:6px;
-}
-
-.meta-item::before{
-  content:'◆';
-  color:var(--accent);
-  font-size:7px;
-  opacity:.6;
+.feature::before{
+  content:'✓';
+  color:#10b981;
+  font-weight:700;
+  font-size:11px;
 }
 
 /* ═══════════════════════════════════════════════════════════
-   SECTIONS
+   SECTION
    ═══════════════════════════════════════════════════════════ */
-.section{margin-bottom:44px}
+.section{
+  margin-bottom:40px;
+}
 
 .section-head{
   display:flex;
   align-items:center;
-  gap:14px;
-  margin-bottom:18px;
+  gap:12px;
+  margin-bottom:16px;
 }
 
 .section-num{
+  width:32px;
+  height:32px;
+  border-radius:10px;
+  background:var(--gradient-btn);
+  display:flex;
+  align-items:center;
+  justify-content:center;
   font-family:var(--mono);
-  font-size:11px;
+  font-size:12px;
   font-weight:700;
-  color:var(--accent);
-  letter-spacing:1px;
-  font-variant-numeric:tabular-nums;
+  color:#fff;
+  box-shadow:0 4px 16px rgba(124,58,237,.35);
+  flex-shrink:0;
 }
 
-.section-label{
-  font-family:var(--mono);
-  font-size:10.5px;
+.section-title{
+  font-size:18px;
   font-weight:700;
-  letter-spacing:2.4px;
-  text-transform:uppercase;
+  letter-spacing:-0.01em;
   color:var(--text);
 }
 
-.section-line{
-  flex:1;
-  height:1px;
-  background:linear-gradient(90deg, var(--border-bright), transparent 80%);
+.section-subtitle{
+  font-size:11px;
+  color:var(--text-3);
+  margin-top:2px;
+  font-weight:500;
 }
 
 /* ═══════════════════════════════════════════════════════════
@@ -243,41 +244,23 @@ body{
    ═══════════════════════════════════════════════════════════ */
 .card{
   background:var(--bg-card);
+  backdrop-filter:blur(20px);
+  -webkit-backdrop-filter:blur(20px);
   border:1px solid var(--border);
-  border-radius:var(--radius);
+  border-radius:var(--radius-lg);
   overflow:hidden;
   position:relative;
-  transition:border-color .2s;
 }
-
-.card:hover{border-color:var(--border-bright)}
-
-/* Corner brackets */
-.card::before,
-.card::after{
-  content:'';
-  position:absolute;
-  width:7px;
-  height:7px;
-  border:1px solid var(--accent);
-  opacity:.55;
-  pointer-events:none;
-  transition:opacity .2s;
-}
-.card:hover::before,.card:hover::after{opacity:.9}
 
 .card::before{
-  top:-1px;
-  left:-1px;
-  border-right:none;
-  border-bottom:none;
-}
-
-.card::after{
-  bottom:-1px;
-  right:-1px;
-  border-left:none;
-  border-top:none;
+  content:'';
+  position:absolute;
+  top:0;
+  left:0;
+  right:0;
+  height:1px;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.15),transparent);
+  pointer-events:none;
 }
 
 /* ═══════════════════════════════════════════════════════════
@@ -288,33 +271,26 @@ body{
   border-bottom:1px solid var(--border);
   display:flex;
   flex-direction:column;
-  gap:8px;
-  transition:background .15s;
+  gap:6px;
+  transition:background .2s;
 }
 
 .field:last-child{border-bottom:none}
-
-.field:focus-within{
-  background:rgba(90,200,250,.025);
-}
+.field:focus-within{background:rgba(124,58,237,.04)}
 
 .field label{
-  font-family:var(--mono);
-  font-size:9.5px;
-  letter-spacing:1.8px;
-  text-transform:uppercase;
-  color:var(--text-2);
-  font-weight:600;
   display:flex;
   align-items:center;
-  gap:6px;
+  gap:8px;
+  font-size:12px;
+  font-weight:600;
+  color:var(--text-2);
+  letter-spacing:0.3px;
 }
 
-.field label::before{
-  content:'▸';
-  color:var(--accent);
-  opacity:.7;
-  font-size:9px;
+.field label .icon{
+  font-size:14px;
+  opacity:.85;
 }
 
 .field input{
@@ -322,34 +298,34 @@ body{
   border:none;
   outline:none;
   color:var(--text);
-  font-family:var(--mono);
-  font-size:13.5px;
-  padding:2px 0;
+  font-family:var(--sans);
+  font-size:14.5px;
+  font-weight:500;
+  padding:6px 0;
   width:100%;
-  letter-spacing:0.01em;
+  letter-spacing:0;
 }
 
-.field input::placeholder{color:var(--text-3)}
+.field input::placeholder{color:var(--text-3);font-weight:400}
 
 .field .hint{
-  font-family:var(--mono);
-  font-size:9.5px;
+  font-size:11px;
   color:var(--text-3);
-  letter-spacing:0.4px;
-  margin-top:2px;
+  font-weight:500;
   line-height:1.5;
+  margin-top:2px;
 }
 
 /* ═══════════════════════════════════════════════════════════
    DROPZONE
    ═══════════════════════════════════════════════════════════ */
 .dropzone{
-  border:1px dashed var(--border-bright);
-  border-radius:var(--radius);
-  padding:44px 20px;
+  border:1.5px dashed var(--border-bright);
+  border-radius:var(--radius-lg);
+  padding:56px 24px;
   text-align:center;
   cursor:pointer;
-  transition:all .2s;
+  transition:all .3s cubic-bezier(.4,0,.2,1);
   background:var(--bg-card);
   position:relative;
   overflow:hidden;
@@ -359,7 +335,7 @@ body{
   content:'';
   position:absolute;
   inset:0;
-  background:radial-gradient(ellipse at center, rgba(90,200,250,.06), transparent 60%);
+  background:radial-gradient(circle at center, rgba(124,58,237,.12), transparent 70%);
   opacity:0;
   transition:opacity .3s;
   pointer-events:none;
@@ -370,39 +346,39 @@ body{
 
 .dropzone:hover,
 .dropzone.dragover{
-  border-color:var(--accent);
+  border-color:#a855f7;
   border-style:solid;
+  background:rgba(124,58,237,.04);
+  transform:translateY(-2px);
 }
 
 .dropzone-icon{
-  font-size:30px;
-  margin-bottom:14px;
-  color:var(--accent);
-  display:inline-block;
-  position:relative;
-  z-index:1;
+  display:inline-flex;
+  width:56px;
+  height:56px;
+  border-radius:16px;
+  background:var(--gradient-btn);
+  align-items:center;
+  justify-content:center;
+  font-size:26px;
+  margin-bottom:16px;
+  box-shadow:0 8px 24px rgba(124,58,237,.35);
+  transition:transform .3s;
 }
 
+.dropzone:hover .dropzone-icon{transform:scale(1.05) rotate(-4deg)}
+
 .dropzone-text{
-  font-family:var(--mono);
-  font-size:11.5px;
-  letter-spacing:1.8px;
+  font-size:15px;
+  font-weight:700;
   color:var(--text);
-  text-transform:uppercase;
-  font-weight:600;
-  position:relative;
-  z-index:1;
   margin-bottom:6px;
 }
 
 .dropzone-hint{
-  font-family:var(--mono);
-  font-size:9.5px;
+  font-size:12px;
   color:var(--text-3);
-  letter-spacing:1px;
-  position:relative;
-  z-index:1;
-  text-transform:uppercase;
+  font-weight:500;
 }
 
 /* ═══════════════════════════════════════════════════════════
@@ -413,45 +389,44 @@ body{
   align-items:center;
   justify-content:center;
   gap:10px;
-  padding:18px 24px;
-  font-family:var(--mono);
-  font-size:11.5px;
+  padding:16px 24px;
+  font-family:var(--sans);
+  font-size:14.5px;
   font-weight:700;
-  letter-spacing:2px;
-  text-transform:uppercase;
+  letter-spacing:0.01em;
   border:none;
-  border-radius:var(--radius);
+  border-radius:14px;
   cursor:pointer;
-  transition:all .18s cubic-bezier(.4,0,.2,1);
+  transition:all .2s cubic-bezier(.4,0,.2,1);
   width:100%;
   position:relative;
   overflow:hidden;
 }
 
-.btn:active{transform:scale(.985)}
+.btn:active{transform:scale(.98)}
 
 .btn-primary{
-  background:var(--accent);
-  color:#050505;
+  background:var(--gradient-btn);
+  color:#fff;
   box-shadow:
-    0 0 0 1px rgba(90,200,250,.3),
-    0 4px 24px rgba(90,200,250,.25);
+    0 8px 24px rgba(124,58,237,.4),
+    inset 0 1px 0 rgba(255,255,255,.15);
 }
 
 .btn-primary::after{
   content:'';
   position:absolute;
   inset:0;
-  background:linear-gradient(90deg, transparent, rgba(255,255,255,.2), transparent);
+  background:linear-gradient(120deg, transparent 30%, rgba(255,255,255,.25) 50%, transparent 70%);
   transform:translateX(-100%);
-  transition:transform .6s;
+  transition:transform .7s;
 }
 
 .btn-primary:hover:not(:disabled){
-  background:#7dd3fc;
   box-shadow:
-    0 0 0 1px rgba(90,200,250,.5),
-    0 6px 32px rgba(90,200,250,.4);
+    0 12px 32px rgba(124,58,237,.55),
+    inset 0 1px 0 rgba(255,255,255,.2);
+  transform:translateY(-1px);
 }
 
 .btn-primary:hover:not(:disabled)::after{
@@ -459,68 +434,76 @@ body{
 }
 
 .btn-primary:disabled{
-  opacity:.28;
+  opacity:.35;
   cursor:not-allowed;
   box-shadow:none;
+  transform:none;
 }
 
 .btn-secondary{
-  background:var(--bg-card);
+  background:var(--bg-elevated);
   color:var(--text);
   border:1px solid var(--border);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.05);
 }
 
 .btn-secondary:hover{
+  background:rgba(255,255,255,0.08);
   border-color:var(--border-bright);
-  background:var(--bg-hover);
+  transform:translateY(-1px);
 }
 
 .btn-danger{
-  background:transparent;
-  color:var(--error);
-  border:1px solid rgba(255,69,58,.3);
+  background:rgba(239,68,68,.1);
+  color:#fca5a5;
+  border:1px solid rgba(239,68,68,.3);
 }
 
 .btn-danger:hover{
-  background:rgba(255,69,58,.08);
-  border-color:rgba(255,69,58,.5);
+  background:rgba(239,68,68,.18);
+  border-color:rgba(239,68,68,.5);
+  color:#fecaca;
 }
 
 .btn-sm{
   padding:9px 14px;
-  font-size:9.5px;
+  font-size:12px;
   width:auto;
-  letter-spacing:1.4px;
+  border-radius:10px;
+  gap:6px;
 }
 
 /* ═══════════════════════════════════════════════════════════
-   PACKAGE CARDS
+   PACKAGES
    ═══════════════════════════════════════════════════════════ */
 .pkg-list{
   display:flex;
   flex-direction:column;
-  gap:10px;
+  gap:12px;
   margin-top:14px;
 }
 
 .pkg-empty{
   text-align:center;
-  padding:20px;
-  font-family:var(--mono);
-  font-size:10px;
-  letter-spacing:1.5px;
+  padding:24px 20px;
+  font-size:12.5px;
   color:var(--text-3);
-  text-transform:uppercase;
+  font-weight:500;
 }
 
 .pkg-card{
   background:var(--bg-card);
+  backdrop-filter:blur(20px);
+  -webkit-backdrop-filter:blur(20px);
   border:1px solid var(--border);
   border-radius:var(--radius);
   overflow:hidden;
   position:relative;
-  animation:slideIn .25s cubic-bezier(.4,0,.2,1);
+  animation:slideIn .3s cubic-bezier(.4,0,.2,1);
+  transition:border-color .2s;
 }
+
+.pkg-card:hover{border-color:var(--border-bright)}
 
 @keyframes slideIn{
   from{opacity:0;transform:translateY(8px)}
@@ -544,22 +527,22 @@ body{
   white-space:nowrap;
   overflow:hidden;
   text-overflow:ellipsis;
-  letter-spacing:-0.01em;
+  color:var(--text);
+  letter-spacing:-0.005em;
 }
 
 .pkg-meta{
-  font-family:var(--mono);
-  font-size:10px;
-  color:var(--text-2);
-  margin-top:4px;
+  font-size:11.5px;
+  color:var(--text-3);
+  margin-top:3px;
   direction:ltr;
   text-align:right;
-  letter-spacing:0.3px;
+  font-weight:500;
 }
 
 .pkg-actions{
   display:flex;
-  gap:6px;
+  gap:8px;
   padding:12px 18px;
   border-bottom:1px solid var(--border);
   flex-wrap:wrap;
@@ -573,32 +556,30 @@ body{
 }
 
 .pkg-details[hidden]{display:none}
-
-.pkg-details .field{
-  padding:0;
-  border:none;
-}
-
+.pkg-details .field{padding:0;border:none}
 .pkg-details .field:focus-within{background:transparent}
 
 .pkg-details textarea{
-  background:var(--bg-elevated);
+  background:var(--bg-input);
   border:1px solid var(--border);
-  border-radius:var(--radius);
+  border-radius:var(--radius-sm);
   color:var(--text);
-  font-family:var(--mono);
-  font-size:12px;
-  padding:10px 12px;
-  min-height:70px;
+  font-family:var(--sans);
+  font-size:13px;
+  padding:11px 13px;
+  min-height:74px;
   resize:vertical;
   outline:none;
   width:100%;
-  letter-spacing:0.01em;
-  line-height:1.5;
-  transition:border-color .15s;
+  line-height:1.6;
+  transition:border-color .15s, background .15s;
+  font-weight:500;
 }
 
-.pkg-details textarea:focus{border-color:var(--accent)}
+.pkg-details textarea:focus{
+  border-color:var(--accent-violet);
+  background:rgba(124,58,237,.04);
+}
 
 .social-grid{
   display:grid;
@@ -607,19 +588,22 @@ body{
 }
 
 .social-grid input{
-  background:var(--bg-elevated);
+  background:var(--bg-input);
   border:1px solid var(--border);
-  border-radius:var(--radius);
+  border-radius:var(--radius-sm);
   color:var(--text);
-  font-family:var(--mono);
-  font-size:11.5px;
-  padding:9px 12px;
+  font-family:var(--sans);
+  font-size:12.5px;
+  padding:10px 12px;
   outline:none;
-  transition:border-color .15s;
-  letter-spacing:0.01em;
+  transition:border-color .15s, background .15s;
+  font-weight:500;
 }
 
-.social-grid input:focus{border-color:var(--accent)}
+.social-grid input:focus{
+  border-color:var(--accent-violet);
+  background:rgba(124,58,237,.04);
+}
 
 .shots-strip{
   display:flex;
@@ -635,7 +619,7 @@ body{
   position:relative;
   width:68px;
   height:118px;
-  border-radius:8px;
+  border-radius:10px;
   overflow:hidden;
   flex-shrink:0;
   border:1px solid var(--border);
@@ -653,40 +637,39 @@ body{
   position:absolute;
   top:4px;
   left:4px;
-  width:18px;
-  height:18px;
+  width:20px;
+  height:20px;
   border-radius:50%;
   background:rgba(0,0,0,.75);
   border:1px solid rgba(255,255,255,.2);
   color:#fff;
-  font-size:10px;
+  font-size:11px;
   cursor:pointer;
   display:flex;
   align-items:center;
   justify-content:center;
-  font-family:var(--mono);
   font-weight:700;
   transition:background .15s;
+  backdrop-filter:blur(8px);
 }
 
-.shot-thumb .remove-shot:hover{
-  background:var(--error);
-}
+.shot-thumb .remove-shot:hover{background:var(--error)}
 
 /* ═══════════════════════════════════════════════════════════
    STATUS
    ═══════════════════════════════════════════════════════════ */
 .status{
-  margin-top:20px;
+  margin-top:16px;
   border-radius:var(--radius);
-  padding:16px 18px;
-  font-size:12.5px;
-  line-height:1.7;
+  padding:16px 20px;
+  font-size:13.5px;
+  line-height:1.75;
   display:none;
-  font-family:var(--mono);
-  letter-spacing:0.02em;
-  border-left:2px solid;
   animation:statusIn .3s ease;
+  font-weight:500;
+  border:1px solid;
+  backdrop-filter:blur(12px);
+  -webkit-backdrop-filter:blur(12px);
 }
 
 @keyframes statusIn{
@@ -697,38 +680,34 @@ body{
 .status.show{display:block}
 
 .status.info{
-  background:rgba(90,200,250,.06);
-  border-color:var(--accent);
-  color:var(--accent);
+  background:rgba(6,182,212,.08);
+  border-color:rgba(6,182,212,.25);
+  color:#67e8f9;
 }
 
 .status.success{
-  background:rgba(48,209,88,.06);
-  border-color:var(--success);
-  color:var(--success);
+  background:rgba(16,185,129,.08);
+  border-color:rgba(16,185,129,.3);
+  color:#6ee7b7;
 }
 
 .status.error{
-  background:rgba(255,69,58,.06);
-  border-color:var(--error);
-  color:var(--error);
+  background:rgba(239,68,68,.08);
+  border-color:rgba(239,68,68,.3);
+  color:#fca5a5;
 }
 
 .status.warn{
-  background:rgba(255,214,10,.06);
-  border-color:var(--warn);
-  color:var(--warn);
+  background:rgba(245,158,11,.08);
+  border-color:rgba(245,158,11,.3);
+  color:#fcd34d;
 }
 
-.status strong{
-  color:var(--text);
-  font-weight:700;
-}
-
+.status strong{color:var(--text);font-weight:700}
 .status a{
   color:inherit;
   text-decoration:underline;
-  text-underline-offset:2px;
+  text-underline-offset:3px;
 }
 
 /* ═══════════════════════════════════════════════════════════
@@ -738,16 +717,16 @@ body{
   margin-top:12px;
   max-height:220px;
   overflow-y:auto;
-  font-size:11px;
+  font-size:11.5px;
   font-family:var(--mono);
   direction:ltr;
   text-align:left;
-  background:#000;
+  background:#030308;
   border-radius:var(--radius);
-  padding:14px 16px;
+  padding:14px 18px;
   border:1px solid var(--border);
   display:none;
-  line-height:1.6;
+  line-height:1.65;
 }
 
 .log.show{display:block}
@@ -759,9 +738,9 @@ body{
   word-break:break-all;
 }
 
-.log-line.ok{color:var(--success)}
-.log-line.err{color:var(--error)}
-.log-line.info{color:var(--accent)}
+.log-line.ok{color:#6ee7b7}
+.log-line.err{color:#fca5a5}
+.log-line.info{color:#67e8f9}
 
 /* ═══════════════════════════════════════════════════════════
    FOOTER
@@ -769,64 +748,46 @@ body{
 .footer{
   text-align:center;
   padding:48px 0 24px;
-  font-family:var(--mono);
-  font-size:9.5px;
-  letter-spacing:1.5px;
+  font-size:11.5px;
   color:var(--text-3);
-  text-transform:uppercase;
   border-top:1px solid var(--border);
-  margin-top:44px;
+  margin-top:48px;
+  font-weight:500;
+  line-height:1.8;
 }
 
 .footer a{
-  color:var(--accent);
+  color:#a855f7;
   text-decoration:none;
   transition:color .15s;
+  font-weight:600;
 }
 
-.footer a:hover{color:#7dd3fc}
+.footer a:hover{color:#c4b5fd}
 
-/* ═══════════════════════════════════════════════════════════
-   BADGE
-   ═══════════════════════════════════════════════════════════ */
-.badge{
+.footer-credit{
+  margin-top:8px;
   display:inline-flex;
   align-items:center;
-  gap:4px;
-  font-family:var(--mono);
-  font-size:8.5px;
-  font-weight:700;
-  letter-spacing:1px;
-  padding:2px 7px;
-  border-radius:2px;
-  background:var(--bg-elevated);
-  color:var(--text-2);
-  text-transform:uppercase;
-  border:1px solid var(--border);
-}
-
-.badge.accent{
-  background:rgba(90,200,250,.1);
-  color:var(--accent);
-  border-color:rgba(90,200,250,.25);
+  gap:6px;
 }
 
 /* ═══════════════════════════════════════════════════════════
    RESPONSIVE
    ═══════════════════════════════════════════════════════════ */
-@media (max-width:480px){
-  .hero{padding:40px 0 32px}
-  .hero-top{gap:16px;margin-bottom:22px}
-  .hero-icon-wrap{width:56px;height:56px}
-  .hero-title{font-size:34px}
-  .hero-sub{font-size:12px}
-  .hero-meta{gap:14px;padding-top:18px}
-  .meta-item{font-size:8.5px;letter-spacing:1.4px}
-  .section{margin-bottom:36px}
+@media (max-width:520px){
+  .app{padding:0 16px}
+  .hero{padding:44px 0 32px}
+  .hero-icon{width:80px;height:80px;border-radius:20px;padding:3px}
+  .hero-icon-inner{border-radius:18px}
+  .hero-title{font-size:38px}
+  .hero-subtitle{font-size:13.5px}
+  .section{margin-bottom:32px}
+  .section-num{width:28px;height:28px;font-size:11px}
+  .section-title{font-size:16px}
   .field{padding:14px 16px}
-  .section-num{font-size:10px}
-  .section-label{font-size:9.5px;letter-spacing:2px}
-  .btn{padding:16px 20px;font-size:10.5px}
+  .dropzone{padding:44px 20px}
+  .btn{padding:15px 20px;font-size:14px}
   .social-grid{grid-template-columns:1fr}
 }
 </style>
@@ -837,50 +798,53 @@ body{
 
   <!-- ═══════════════ HERO ═══════════════ -->
   <header class="hero">
-    <div class="hero-top">
-      <div class="hero-icon-wrap">
-        <img class="hero-icon"
-             src="https://i.imgur.com/2wbjIOh.png"
-             alt="BEKES"
-             onerror="this.onerror=null;this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3QgZmlsbD0iIzE0MTQxNCIgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0Ii8+PHRleHQgeD0iMzIiIHk9IjQ0IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjNUFDQThGQSIgZm9udC1mYW1pbHk9Im1vbm9zcGFjZSIgZm9udC1zaXplPSIzMiIgZm9udC13ZWlnaHQ9ImJvbGQiPlI8L3RleHQ+PC9zdmc+'">
-      </div>
-      <div class="hero-content">
-        <div class="hero-eyebrow">WEB TOOL · v2.0</div>
-        <h1 class="hero-title">BEKES<span>.</span></h1>
-        <p class="hero-sub">Sileo Repo Builder — By B6_7E | بيكاس</p>
+    <div class="hero-badge">أداة ويب · الإصدار الثاني</div>
+    <div class="hero-icon">
+      <div class="hero-icon-inner">
+        <img src="https://i.imgur.com/2wbjIOh.png" alt="REKES"
+             onerror="this.onerror=null;this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3QgZmlsbD0iIzBkMGQxOCIgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0Ii8+PHRleHQgeD0iMzIiIHk9IjQ0IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjYTg1NWY3IiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgZm9udC1zaXplPSIzNCIgZm9udC13ZWlnaHQ9ImJvbGQiPlI8L3RleHQ+PC9zdmc+'">
       </div>
     </div>
-    <div class="hero-meta">
-      <span class="meta-item">ATOMIC COMMIT</span>
-      <span class="meta-item">BLOB DEDUP</span>
-      <span class="meta-item">PARALLEL UPLOAD</span>
+    <h1 class="hero-title">منشئ مستودعات Sileo</h1>
+    <p class="hero-subtitle">
+      أداة احترافية لبناء مستودعات Sileo ورفعها إلى GitHub بضغطة واحدة — بواسطة بيكاس
+    </p>
+    <div class="hero-features">
+      <span class="feature">رفع فوري</span>
+      <span class="feature">تجاهل المكرر</span>
+      <span class="feature">رفع متوازي</span>
     </div>
   </header>
 
   <!-- ═══════════════ 01 · CONFIG ═══════════════ -->
   <section class="section">
     <div class="section-head">
-      <span class="section-num">01</span>
-      <span class="section-label">Configuration</span>
-      <span class="section-line"></span>
+      <div class="section-num">01</div>
+      <div>
+        <div class="section-title">الإعدادات</div>
+        <div class="section-subtitle">يتم حفظها تلقائياً في متصفحك</div>
+      </div>
     </div>
     <div class="card">
       <div class="field">
-        <label>GitHub Token <span class="badge accent">PAT</span></label>
+        <label><span class="icon">🔑</span> رمز الوصول الشخصي — GitHub Token</label>
         <input id="token" type="password" placeholder="ghp_xxxxxxxxxxxxxxxxxxxx" autocomplete="off">
-        <div class="hint">Fine-grained PAT · Contents: Write · never stored</div>
+        <div class="hint">رمز fine-grained مع صلاحية Contents: Write — يُحفظ في متصفحك ولا يُرسل لأي مكان غير GitHub</div>
       </div>
       <div class="field">
-        <label>Owner</label>
+        <label><span class="icon">👤</span> اسم المستخدم</label>
         <input id="owner" placeholder="BekEs-505" autocomplete="off">
+        <div class="hint">اسم المستخدم أو المنظمة المالكة للمستودع</div>
       </div>
       <div class="field">
-        <label>Repository</label>
+        <label><span class="icon">📁</span> اسم المستودع</label>
         <input id="repo" placeholder="plus" autocomplete="off">
+        <div class="hint">اسم المستودع الذي سيتم الرفع إليه</div>
       </div>
       <div class="field">
-        <label>Branch</label>
+        <label><span class="icon">🌿</span> الفرع</label>
         <input id="branch" placeholder="main" value="main" autocomplete="off">
+        <div class="hint">الفرع الذي سيتم الرفع إليه (عادةً main)</div>
       </div>
     </div>
   </section>
@@ -888,34 +852,38 @@ body{
   <!-- ═══════════════ 02 · PACKAGES ═══════════════ -->
   <section class="section">
     <div class="section-head">
-      <span class="section-num">02</span>
-      <span class="section-label">Packages</span>
-      <span class="section-line"></span>
+      <div class="section-num">02</div>
+      <div>
+        <div class="section-title">الحزم</div>
+        <div class="section-subtitle">أضف ملفات .deb للبدء</div>
+      </div>
     </div>
     <div class="dropzone" id="dropzone">
-      <div class="dropzone-icon">◆</div>
-      <div class="dropzone-text">Drop .deb files here</div>
-      <div class="dropzone-hint">or click to browse</div>
+      <div class="dropzone-icon">📥</div>
+      <div class="dropzone-text">اسحب ملفات .deb هنا</div>
+      <div class="dropzone-hint">أو اضغط للاختيار من جهازك</div>
     </div>
     <input id="debInput" type="file" accept=".deb" multiple hidden>
     <div class="pkg-list" id="pkgList"></div>
     <div id="pkgEmpty" class="pkg-empty" style="display:none">
-      — No packages loaded —
+      — لا توجد حزم بعد —
     </div>
   </section>
 
   <!-- ═══════════════ 03 · EXECUTE ═══════════════ -->
   <section class="section">
     <div class="section-head">
-      <span class="section-num">03</span>
-      <span class="section-label">Execute</span>
-      <span class="section-line"></span>
+      <div class="section-num">03</div>
+      <div>
+        <div class="section-title">التنفيذ</div>
+        <div class="section-subtitle">رفع كل الملفات إلى GitHub</div>
+      </div>
     </div>
     <button class="btn btn-primary" id="uploadBtn" disabled>
-      <span>▲</span><span>Upload to GitHub</span>
+      <span>⬆️</span><span>رفع إلى GitHub</span>
     </button>
     <button class="btn btn-secondary" id="clearBtn" style="margin-top:10px">
-      Clear All
+      🗑️ مسح الكل
     </button>
   </section>
 
@@ -925,8 +893,12 @@ body{
 
   <!-- ═══════════════ FOOTER ═══════════════ -->
   <footer class="footer">
-    BEKES  Builder  Web Edition<br>
-    <a href="https://github.com/BekEs-505" target="_blank">@BekEs-505</a>
+    REKES — منشئ مستودعات Sileo<br>
+    <div class="footer-credit">
+      <a href="https://github.com/BekEs-505" target="_blank">@BekEs-505</a>
+      <span>·</span>
+      <span>بيكاس</span>
+    </div>
   </footer>
 
 </div>
@@ -949,10 +921,11 @@ const State = {
 const $ = id => document.getElementById(id);
 
 /* ═══════════════════════════════════════════════════════════
-   HARDCODED CONFIG (hidden from UI per request)
+   FIXED CONFIG
    ═══════════════════════════════════════════════════════════ */
 const FIXED_HEADER_URL = 'https://raw.githubusercontent.com/BekEs-505/plus/main/header.png';
 const FIXED_TINT_COLOR = '#5AC8FA';
+const SOURCE_ICON      = 'https://i.imgur.com/2wbjIOh.png';
 const FIXED_SOCIAL = {
   x: 'B6_7E', snapchat: 'B6_7E', telegram: 'B6_7E',
   instagram: 'B6_7E', tiktok: 'B6_7E'
@@ -993,12 +966,12 @@ function extFromName(name) {
 }
 
 /* ═══════════════════════════════════════════════════════════
-   DEB PARSER (ar → tar → gzip/xz → control)
+   DEB PARSER
    ═══════════════════════════════════════════════════════════ */
 function parseAr(u8) {
   const dec = new TextDecoder();
   if (dec.decode(u8.slice(0, 8)) !== '!<arch>\n') {
-    throw new Error('Not a valid ar archive (bad magic)');
+    throw new Error('ليس ملف ar صالح (توقيع خاطئ)');
   }
   let off = 8;
   const entries = [];
@@ -1055,7 +1028,7 @@ async function decompressGzip(u8) {
 function decompressXz(u8) {
   return new Promise((resolve, reject) => {
     if (typeof LZMA === 'undefined') {
-      reject(new Error('LZMA library not loaded'));
+      reject(new Error('مكتبة LZMA غير محمّلة'));
       return;
     }
     try {
@@ -1089,7 +1062,7 @@ async function parseDeb(file) {
 
   const arEntries = parseAr(u8);
   const controlEntry = arEntries.find(e => e.name.startsWith('control.tar'));
-  if (!controlEntry) throw new Error('No control.tar.* found in .deb');
+  if (!controlEntry) throw new Error('لم يتم العثور على control.tar.* داخل الملف');
 
   let tarData;
   if (controlEntry.name.endsWith('.gz')) {
@@ -1099,14 +1072,14 @@ async function parseDeb(file) {
     tarData = await decompressXz(controlEntry.data);
   } else if (controlEntry.name.endsWith('.zst') ||
              controlEntry.name.endsWith('.zstd')) {
-    throw new Error('Zstd compression is not supported — repack with gzip or xz');
+    throw new Error('ضغط zstd غير مدعوم — أعد التغليف بـ gzip أو xz');
   } else {
     tarData = controlEntry.data;
   }
 
   const controlBuf = extractFileFromTar(tarData, './control')
                   || extractFileFromTar(tarData, 'control');
-  if (!controlBuf) throw new Error('No control file inside control.tar');
+  if (!controlBuf) throw new Error('لم يتم العثور على ملف control داخل control.tar');
 
   const controlText = new TextDecoder().decode(controlBuf);
   const fields = parseControlFields(controlText);
@@ -1157,14 +1130,27 @@ function setField(fields, key, value) {
   fields.push([key, value]);
 }
 
+/**
+ * بناء stanza حزمة جديدة.
+ * يحتوي على سطور:
+ *  - Filename, Size, MD5sum, SHA1, SHA256
+ *  - Icon (أيقونة السورس)
+ *  - SileoDepiction, Depiction
+ */
 function buildPackageStanza(pkg, baseUrl) {
   const out = [];
-  for (const [k, v] of pkg.fields) out.push(`${k}: ${v}`);
+  for (const [k, v] of pkg.fields) {
+    if (k === 'SileoDepiction' || k === 'Depiction' || k === 'Icon' ||
+        k === 'Filename' || k === 'Size' ||
+        k === 'MD5sum' || k === 'SHA1' || k === 'SHA256') continue;
+    out.push(`${k}: ${v}`);
+  }
   out.push(`Filename: ./debs/${pkg.filename}`);
   out.push(`Size: ${pkg.size}`);
   out.push(`MD5sum: ${pkg.hashes.md5}`);
   out.push(`SHA1: ${pkg.hashes.sha1}`);
   out.push(`SHA256: ${pkg.hashes.sha256}`);
+  out.push(`Icon: ${SOURCE_ICON}`);
   out.push(`SileoDepiction: ${baseUrl}/depictions/${pkg.package}/depiction.json`);
   out.push(`Depiction: ${baseUrl}/depictions/${pkg.package}/index.html`);
   return out.join('\n');
@@ -1178,7 +1164,7 @@ function buildPackagesText(existing, newPkgs, baseUrl) {
   }
   for (const pkg of newPkgs) {
     const clean = pkg.fields.filter(([k]) =>
-      k !== 'SileoDepiction' && k !== 'Depiction' &&
+      k !== 'SileoDepiction' && k !== 'Depiction' && k !== 'Icon' &&
       k !== 'Filename' && k !== 'Size' &&
       k !== 'MD5sum' && k !== 'SHA1' && k !== 'SHA256'
     );
@@ -1221,7 +1207,7 @@ function buildDepictionJson(pkg, baseUrl, cfg) {
     });
     detailsViews.push({ class: 'DepictionSpacerView', spacing: 12 });
   } else {
-    detailsViews.push({ class: 'DepictionMarkdownView', markdown: '*📷 No screenshots available*' });
+    detailsViews.push({ class: 'DepictionMarkdownView', markdown: '*📷 لا توجد لقطات شاشة*' });
     detailsViews.push({ class: 'DepictionSpacerView', spacing: 8 });
   }
 
@@ -1230,20 +1216,20 @@ function buildDepictionJson(pkg, baseUrl, cfg) {
     { class: 'DepictionSubheaderView', title: `v${pkg.version}  •  ${formatSize(pkg.size)}  •  ${pkg.section}`, useBoldText: false },
     { class: 'DepictionSpacerView', spacing: 8 },
     { class: 'DepictionSeparatorView' },
-    { class: 'DepictionHeaderView', title: '📋  Information', useBoldText: true },
-    { class: 'DepictionTableTextView', title: '📦  Package', text: pkg.package },
-    { class: 'DepictionTableTextView', title: '🔢  Version', text: pkg.version },
-    { class: 'DepictionTableTextView', title: '💾  Size', text: formatSize(pkg.size) },
-    { class: 'DepictionTableTextView', title: '🏗️  Architecture', text: pkg.arch },
-    { class: 'DepictionTableTextView', title: '🗂️  Section', text: pkg.section },
-    { class: 'DepictionTableTextView', title: '👨‍💻  Author', text: pkg.author },
-    { class: 'DepictionTableTextView', title: '📱  Compatibility', text: 'iOS 14.0 – iOS 18.x' },
+    { class: 'DepictionHeaderView', title: '📋  المعلومات', useBoldText: true },
+    { class: 'DepictionTableTextView', title: '📦  الحزمة', text: pkg.package },
+    { class: 'DepictionTableTextView', title: '🔢  الإصدار', text: pkg.version },
+    { class: 'DepictionTableTextView', title: '💾  الحجم', text: formatSize(pkg.size) },
+    { class: 'DepictionTableTextView', title: '🏗️  المعمارية', text: pkg.arch },
+    { class: 'DepictionTableTextView', title: '🗂️  القسم', text: pkg.section },
+    { class: 'DepictionTableTextView', title: '👨‍💻  المؤلف', text: pkg.author },
+    { class: 'DepictionTableTextView', title: '📱  التوافق', text: 'iOS 14.0 – iOS 18.x' },
     { class: 'DepictionSeparatorView' },
-    { class: 'DepictionHeaderView', title: '📝  Description', useBoldText: true },
-    { class: 'DepictionMarkdownView', markdown: pkg.descFinal || 'No description provided.' },
+    { class: 'DepictionHeaderView', title: '📝  الوصف', useBoldText: true },
+    { class: 'DepictionMarkdownView', markdown: pkg.descFinal || 'لا يوجد وصف.' },
     { class: 'DepictionSeparatorView' },
     { class: 'DepictionSpacerView', spacing: 12 },
-    { class: 'DepictionMarkdownView', markdown: '**❤️ Made with love by B6_7E | بيكاس**' },
+    { class: 'DepictionMarkdownView', markdown: '**❤️ صنع بحب بواسطة بيكاس**' },
     { class: 'DepictionSpacerView', spacing: 12 }
   );
 
@@ -1255,37 +1241,37 @@ function buildDepictionJson(pkg, baseUrl, cfg) {
 
   const socialViews = [
     { class: 'DepictionSpacerView', spacing: 24 },
-    { class: 'DepictionHeaderView', title: '🌐  Connect With Me', useBoldText: true },
-    { class: 'DepictionSubheaderView', title: 'تواصل معي على منصاتي — Follow me on social media', useBoldText: false },
+    { class: 'DepictionHeaderView', title: '🌐  تواصل معي', useBoldText: true },
+    { class: 'DepictionSubheaderView', title: 'تابعني على منصات التواصل الاجتماعي', useBoldText: false },
     { class: 'DepictionSpacerView', spacing: 16 },
     { class: 'DepictionMarkdownView',
-      markdown: '> **🚀 Stay Updated!**\n>\n> تابعني للحصول على آخر التحديثات والدعم الفني\n>\n> *Follow me for the latest updates & support*' },
+      markdown: '> **🚀 ابقَ على اطلاع!**\n>\n> تابعني للحصول على آخر التحديثات والدعم الفني\n>\n> *Follow me for the latest updates & support*' },
     { class: 'DepictionSpacerView', spacing: 16 },
     { class: 'DepictionSeparatorView' },
     { class: 'DepictionSpacerView', spacing: 12 },
-    { class: 'DepictionHeaderView', title: '📱  Social Platforms', useBoldText: true },
-    { class: 'DepictionSubheaderView', title: 'اضغط على أي منصة للتواصل — Tap any platform to connect', useBoldText: false },
+    { class: 'DepictionHeaderView', title: '📱  المنصات', useBoldText: true },
+    { class: 'DepictionSubheaderView', title: 'اضغط على أي منصة للتواصل', useBoldText: false },
     { class: 'DepictionSpacerView', spacing: 12 },
-    { class: 'DepictionTableButtonView', title: 'X (Twitter)',
+    { class: 'DepictionTableButtonView', title: 'X (تويتر)',
       action: `https://twitter.com/${x}`,
       icon: `https://cdn.simpleicons.org/x/1DA1F2`, iconCornerRadius: 10, chevron: true },
-    { class: 'DepictionTableButtonView', title: 'Snapchat',
+    { class: 'DepictionTableButtonView', title: 'سناب شات',
       action: `https://snapchat.com/add/${sn}`,
       icon: `https://cdn.simpleicons.org/snapchat/FFCC00`, iconCornerRadius: 10, chevron: true },
-    { class: 'DepictionTableButtonView', title: 'Telegram',
+    { class: 'DepictionTableButtonView', title: 'تيليجرام',
       action: `https://t.me/${tg}`,
       icon: `https://cdn.simpleicons.org/telegram/26A5E4`, iconCornerRadius: 10, chevron: true },
-    { class: 'DepictionTableButtonView', title: 'Instagram',
+    { class: 'DepictionTableButtonView', title: 'إنستغرام',
       action: `https://instagram.com/${ig}`,
       icon: `https://cdn.simpleicons.org/instagram/E4405F`, iconCornerRadius: 10, chevron: true },
-    { class: 'DepictionTableButtonView', title: 'TikTok',
+    { class: 'DepictionTableButtonView', title: 'تيك توك',
       action: `https://tiktok.com/@${tt}`,
       icon: `https://cdn.simpleicons.org/tiktok/FE2C55`, iconCornerRadius: 10, chevron: true },
     { class: 'DepictionSpacerView', spacing: 16 },
     { class: 'DepictionSeparatorView' },
     { class: 'DepictionSpacerView', spacing: 16 },
     { class: 'DepictionMarkdownView',
-      markdown: '**💬  Need help? Reach out on any platform above!**\n\n*يسعدني مساعدتك — شكراً لدعمك ❤️*' },
+      markdown: '**💬  تحتاج مساعدة؟ تواصل معي على أي منصة بالأعلى!**\n\n*يسعدني مساعدتك — شكراً لدعمك ❤️*' },
     { class: 'DepictionSpacerView', spacing: 24 }
   ];
 
@@ -1294,8 +1280,8 @@ function buildDepictionJson(pkg, baseUrl, cfg) {
     class: 'DepictionTabView',
     tintColor: cfg.tintColor,
     tabs: [
-      { tabname: 'Details', class: 'DepictionStackView', views: detailsViews },
-      { tabname: 'Social Media', class: 'DepictionStackView', views: socialViews }
+      { tabname: 'التفاصيل', class: 'DepictionStackView', views: detailsViews },
+      { tabname: 'التواصل', class: 'DepictionStackView', views: socialViews }
     ]
   };
   if (cfg.headerUrl) dep.headerImage = cfg.headerUrl;
@@ -1303,7 +1289,7 @@ function buildDepictionJson(pkg, baseUrl, cfg) {
 }
 
 /* ═══════════════════════════════════════════════════════════
-   INDEX.HTML
+   INDEX.HTML (per-package page)
    ═══════════════════════════════════════════════════════════ */
 function buildIndexHtml(pkg, baseUrl, cfg) {
   const shots = pkg.shots || [];
@@ -1313,7 +1299,7 @@ function buildIndexHtml(pkg, baseUrl, cfg) {
       `<img src="${baseUrl}/assets/screenshots/${pkg.package}/${i + 1}.${s.ext}" alt="screenshot">`
     ).join('');
   } else {
-    shotsHtml = '<div class="no-shots">📷 No screenshots available</div>';
+    shotsHtml = '<div class="no-shots">📷 لا توجد لقطات شاشة</div>';
   }
 
   const x  = pkg.social.x         || cfg.social.x;
@@ -1328,7 +1314,8 @@ function buildIndexHtml(pkg, baseUrl, cfg) {
 
   return `<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>${esc(pkg.name)} — Depiction</title><style>
+<link rel="icon" type="image/png" href="${esc(SOURCE_ICON)}">
+<title>${esc(pkg.name)} — صفحة الحزمة</title><style>
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 body{font-family:-apple-system,BlinkMacSystemFont,"SF Arabic","SF Pro Display","Segoe UI",Roboto,sans-serif;background:#000;color:#fff;min-height:100vh;padding-bottom:80px;-webkit-font-smoothing:antialiased}
 .hero{position:relative;height:260px;${headerImg}background-size:cover;background-position:center;display:flex;align-items:flex-end;padding:28px 24px;overflow:hidden;background-color:#1c1c1e}
@@ -1359,26 +1346,26 @@ body{font-family:-apple-system,BlinkMacSystemFont,"SF Arabic","SF Pro Display","
 .cta{display:block;text-align:center;text-decoration:none;background:${esc(cfg.tintColor)};color:#000;font-weight:700;font-size:16px;padding:17px;border-radius:14px;margin-top:28px}
 .footer{text-align:center;color:rgba(255,255,255,0.25);font-size:12px;margin-top:44px}
 </style></head><body>
-<div class="hero"><div class="hero-content"><h1>${esc(pkg.name)}</h1><p>Version ${esc(pkg.version)} · ${esc(formatSize(pkg.size))} · ${esc(pkg.section)}</p></div></div>
+<div class="hero"><div class="hero-content"><h1>${esc(pkg.name)}</h1><p>الإصدار ${esc(pkg.version)} · ${esc(formatSize(pkg.size))} · ${esc(pkg.section)}</p></div></div>
 <div class="container">
 <div class="screenshots">${shotsHtml}</div>
-<div class="section"><h2>المعلومات · Information</h2><div class="card">
-<div class="row"><span class="label">Package</span><span class="value">${esc(pkg.package)}</span></div>
-<div class="row"><span class="label">Version</span><span class="value">${esc(pkg.version)}</span></div>
-<div class="row"><span class="label">Author</span><span class="value">${esc(pkg.author)}</span></div>
-<div class="row"><span class="label">Section</span><span class="value">${esc(pkg.section)}</span></div>
-<div class="row"><span class="label">Architecture</span><span class="value">${esc(pkg.arch)}</span></div>
-<div class="row"><span class="label">Size</span><span class="value">${esc(formatSize(pkg.size))}</span></div>
+<div class="section"><h2>المعلومات</h2><div class="card">
+<div class="row"><span class="label">الحزمة</span><span class="value">${esc(pkg.package)}</span></div>
+<div class="row"><span class="label">الإصدار</span><span class="value">${esc(pkg.version)}</span></div>
+<div class="row"><span class="label">المؤلف</span><span class="value">${esc(pkg.author)}</span></div>
+<div class="row"><span class="label">القسم</span><span class="value">${esc(pkg.section)}</span></div>
+<div class="row"><span class="label">المعمارية</span><span class="value">${esc(pkg.arch)}</span></div>
+<div class="row"><span class="label">الحجم</span><span class="value">${esc(formatSize(pkg.size))}</span></div>
 </div></div>
-<div class="section"><h2>📝 Description</h2><div class="desc">${esc(pkg.descFinal)}</div></div>
-<div class="section"><h2>🌐 Social Media</h2><div class="social">
-<a href="https://twitter.com/${esc(x)}" target="_blank"><img src="https://cdn.simpleicons.org/x/1DA1F2" alt="X"><span class="en">X (Twitter)</span><span class="arrow">‹</span></a>
-<a href="https://snapchat.com/add/${esc(sn)}" target="_blank"><img src="https://cdn.simpleicons.org/snapchat/FFCC00" alt="Snapchat"><span class="en">Snapchat</span><span class="arrow">‹</span></a>
-<a href="https://t.me/${esc(tg)}" target="_blank"><img src="https://cdn.simpleicons.org/telegram/26A5E4" alt="Telegram"><span class="en">Telegram</span><span class="arrow">‹</span></a>
-<a href="https://instagram.com/${esc(ig)}" target="_blank"><img src="https://cdn.simpleicons.org/instagram/E4405F" alt="Instagram"><span class="en">Instagram</span><span class="arrow">‹</span></a>
-<a href="https://tiktok.com/@${esc(tt)}" target="_blank"><img src="https://cdn.simpleicons.org/tiktok/FE2C55" alt="TikTok"><span class="en">TikTok</span><span class="arrow">‹</span></a>
+<div class="section"><h2>📝 الوصف</h2><div class="desc">${esc(pkg.descFinal)}</div></div>
+<div class="section"><h2>🌐 التواصل الاجتماعي</h2><div class="social">
+<a href="https://twitter.com/${esc(x)}" target="_blank"><img src="https://cdn.simpleicons.org/x/1DA1F2" alt="X"><span class="en">X (تويتر)</span><span class="arrow">‹</span></a>
+<a href="https://snapchat.com/add/${esc(sn)}" target="_blank"><img src="https://cdn.simpleicons.org/snapchat/FFCC00" alt="Snapchat"><span class="en">سناب شات</span><span class="arrow">‹</span></a>
+<a href="https://t.me/${esc(tg)}" target="_blank"><img src="https://cdn.simpleicons.org/telegram/26A5E4" alt="Telegram"><span class="en">تيليجرام</span><span class="arrow">‹</span></a>
+<a href="https://instagram.com/${esc(ig)}" target="_blank"><img src="https://cdn.simpleicons.org/instagram/E4405F" alt="Instagram"><span class="en">إنستغرام</span><span class="arrow">‹</span></a>
+<a href="https://tiktok.com/@${esc(tt)}" target="_blank"><img src="https://cdn.simpleicons.org/tiktok/FE2C55" alt="TikTok"><span class="en">تيك توك</span><span class="arrow">‹</span></a>
 </div></div>
-<a class="cta" href="${esc(sileoUrl)}">Open in Sileo</a>
+<a class="cta" href="${esc(sileoUrl)}">فتح في Sileo</a>
 <div class="footer">${esc(pkg.name)} · ${esc(pkg.version)} · ${esc(pkg.package)}</div>
 </div></body></html>`;
 }
@@ -1398,7 +1385,7 @@ async function gh(token, method, path, body) {
   });
   if (!res.ok) {
     let msg = `GitHub API ${res.status}`;
-    try { const j = await res.json(); msg += ` — ${j.message || 'Unknown error'}`; } catch (e) {}
+    try { const j = await res.json(); msg += ` — ${j.message || 'خطأ غير معروف'}`; } catch (e) {}
     throw new Error(msg);
   }
   return res.json();
@@ -1476,7 +1463,7 @@ async function uploadAll() {
   const branch = ($('branch').value.trim() || 'main');
 
   if (!token || !owner || !repo) {
-    setStatus('❌ أدخل التوكن واسم المستخدم والمستودع', 'error');
+    setStatus('❌ أدخل الرمز واسم المستخدم والمستودع', 'error');
     return;
   }
 
@@ -1494,15 +1481,15 @@ async function uploadAll() {
 
   try {
     setStatus('🔍 التحقق من المستودع...', 'info');
-    logLine(`> Checking repo ${owner}/${repo}`, 'info');
+    logLine(`> التحقق من ${owner}/${repo}`, 'info');
     await getRepoInfo(token, owner, repo);
 
-    logLine(`> Fetching existing branch state...`, 'info');
+    logLine(`> جلب حالة الفرع الحالية...`, 'info');
     const snapshot = await getBranchSnapshot(token, owner, repo, branch);
     if (snapshot) {
-      logLine(`  ✓ branch '${branch}' found — ${Object.keys(snapshot.fileMap).length} existing files`, 'ok');
+      logLine(`  ✓ تم العثور على الفرع '${branch}' — ${Object.keys(snapshot.fileMap).length} ملف`, 'ok');
     } else {
-      logLine(`  ℹ branch '${branch}' not found — will create initial commit`, 'info');
+      logLine(`  ℹ الفرع '${branch}' غير موجود — سيتم إنشاء commit ابتدائي`, 'info');
     }
 
     let existingEntries = [];
@@ -1511,18 +1498,18 @@ async function uploadAll() {
       if (rawRes.ok) {
         const text = await rawRes.text();
         existingEntries = parsePackagesFile(text);
-        logLine(`  ✓ existing Packages parsed (${existingEntries.length} entries)`, 'ok');
+        logLine(`  ✓ تم تحميل Packages الموجود (${existingEntries.length} عنصر)`, 'ok');
       }
-    } catch (e) { /* ignore */ }
+    } catch (e) { /* تجاهل */ }
 
-    logLine(`> Preparing upload set...`, 'info');
+    logLine(`> تجهيز الملفات...`, 'info');
     const files = [];
     const newPkgs = [];
 
     for (const raw of State.packages) {
       const pkg = {
         ...raw,
-        descFinal: raw.descAr || raw.descEn || raw.descClean || 'No description provided.'
+        descFinal: raw.descAr || raw.descEn || raw.descClean || 'لا يوجد وصف.'
       };
       newPkgs.push(pkg);
 
@@ -1575,9 +1562,9 @@ async function uploadAll() {
       data: new TextEncoder().encode(packagesText)
     });
 
-    logLine(`  ✓ ${files.length} files prepared`, 'ok');
+    logLine(`  ✓ تم تجهيز ${files.length} ملف`, 'ok');
 
-    logLine(`> Computing blob hashes (dedup)...`, 'info');
+    logLine(`> حساب بصمات الملفات (تجاهل المكرر)...`, 'info');
     const fileMap = snapshot ? snapshot.fileMap : {};
     const toUpload = [];
     const unchangedPaths = [];
@@ -1590,9 +1577,9 @@ async function uploadAll() {
         toUpload.push({ ...f, sha });
       }
     }
-    logLine(`  ✓ ${toUpload.length} to upload, ${unchangedPaths.length} unchanged`, 'ok');
+    logLine(`  ✓ ${toUpload.length} للرفع، ${unchangedPaths.length} لم يتغير`, 'ok');
 
-    logLine(`> Uploading blobs (${toUpload.length})...`, 'info');
+    logLine(`> رفع الملفات (${toUpload.length})...`, 'info');
     const CONCURRENCY = 8;
     const uploaded = new Array(toUpload.length);
     let idx = 0;
@@ -1607,7 +1594,7 @@ async function uploadAll() {
         uploaded[i] = { path: f.path, sha };
         uploadedCount++;
         if (uploadedCount % 10 === 0 || uploadedCount === toUpload.length) {
-          logLine(`  · ${uploadedCount}/${toUpload.length} blobs`, 'info');
+          logLine(`  · ${uploadedCount}/${toUpload.length} ملف`, 'info');
         }
       }
     }
@@ -1617,20 +1604,20 @@ async function uploadAll() {
       path: u.path, mode: '100644', type: 'blob', sha: u.sha
     }));
 
-    logLine(`> Creating tree (${treeEntries.length} new entries)...`, 'info');
+    logLine(`> إنشاء الشجرة (${treeEntries.length} عنصر جديد)...`, 'info');
     const treeData = { tree: treeEntries };
     if (snapshot) treeData.base_tree = snapshot.treeSha;
 
     const newTree = await gh(token, 'POST', `/repos/${owner}/${repo}/git/trees`, treeData);
 
-    logLine(`> Creating commit...`, 'info');
+    logLine(`> إنشاء commit...`, 'info');
     const commit = await gh(token, 'POST', `/repos/${owner}/${repo}/git/commits`, {
-      message: `Build: ${newPkgs.length} package(s) — ${toUpload.length} file(s)`,
+      message: `Build: ${newPkgs.length} حزمة — ${toUpload.length} ملف`,
       tree: newTree.sha,
       parents: snapshot ? [snapshot.commitSha] : []
     });
 
-    logLine(`> Updating branch ref...`, 'info');
+    logLine(`> تحديث الفرع...`, 'info');
     if (snapshot) {
       await gh(token, 'PATCH', `/repos/${owner}/${repo}/git/refs/heads/${branch}`, {
         sha: commit.sha, force: true
@@ -1641,7 +1628,7 @@ async function uploadAll() {
       });
     }
 
-    logLine(`  ✓ Done!`, 'ok');
+    logLine(`  ✓ تم بنجاح!`, 'ok');
     logLine(`  → ${baseUrl}`, 'ok');
 
     setStatus(
@@ -1656,7 +1643,7 @@ async function uploadAll() {
 
   } catch (err) {
     console.error(err);
-    logLine(`✗ ERROR: ${err.message}`, 'err');
+    logLine(`✗ خطأ: ${err.message}`, 'err');
     setStatus(`❌ <strong>فشل الرفع</strong><br>${escapeHtml(err.message)}`, 'error');
   } finally {
     State.uploading = false;
@@ -1669,7 +1656,7 @@ async function uploadAll() {
    ═══════════════════════════════════════════════════════════ */
 async function addDebFile(file) {
   try {
-    logLine(`Parsing ${file.name}...`, 'info');
+    logLine(`تحليل ${file.name}...`, 'info');
     const { fields, controlText, rawData } = await parseDeb(file);
 
     const get = (k, def = '') => {
@@ -1678,16 +1665,16 @@ async function addDebFile(file) {
     };
 
     const packageId = get('Package');
-    if (!packageId) throw new Error('No Package field in control');
+    if (!packageId) throw new Error('لا يوجد حقل Package في control');
 
     const pkg = {
       filename: file.name,
       package: packageId,
       name: get('Name', packageId),
       version: get('Version', '1.0'),
-      author: get('Author') || get('Maintainer') || 'B6_7E | بيكاس',
-      descRaw: get('Description', 'No description provided.'),
-      descClean: get('Description', 'No description provided.').replace(/\n /g, '\n').trim(),
+      author: get('Author') || get('Maintainer') || 'بيكاس',
+      descRaw: get('Description', 'لا يوجد وصف.'),
+      descClean: get('Description', 'لا يوجد وصف.').replace(/\n /g, '\n').trim(),
       section: get('Section', 'Tweaks'),
       arch: get('Architecture', 'iphoneos-arm64'),
       fields,
@@ -1705,7 +1692,7 @@ async function addDebFile(file) {
     const existingIdx = State.packages.findIndex(p => p.package === packageId);
     if (existingIdx >= 0) {
       State.packages[existingIdx] = pkg;
-      logLine(`  ↻ Replaced ${packageId} v${pkg.version}`, 'ok');
+      logLine(`  ↻ تم استبدال ${packageId} v${pkg.version}`, 'ok');
     } else {
       State.packages.push(pkg);
       logLine(`  ✓ ${packageId} v${pkg.version} (${formatSize(pkg.size)})`, 'ok');
@@ -1714,7 +1701,7 @@ async function addDebFile(file) {
     renderPackages();
   } catch (err) {
     console.error(err);
-    logLine(`✗ Failed to parse ${file.name}: ${err.message}`, 'err');
+    logLine(`✗ فشل تحليل ${file.name}: ${err.message}`, 'err');
   }
 }
 
@@ -1743,31 +1730,31 @@ function renderPackages() {
         <button class="btn btn-danger btn-sm remove-btn" data-i="${i}">✕</button>
       </div>
       <div class="pkg-actions">
-        <button class="btn btn-secondary btn-sm toggle-details" data-i="${i}">Details</button>
-        <button class="btn btn-secondary btn-sm add-shots" data-i="${i}">Screenshots</button>
+        <button class="btn btn-secondary btn-sm toggle-details" data-i="${i}">📋 التفاصيل</button>
+        <button class="btn btn-secondary btn-sm add-shots" data-i="${i}">📷 لقطات</button>
         <input type="file" accept="image/*" multiple class="shots-input" data-i="${i}" hidden>
       </div>
       <div class="pkg-details" data-i="${i}" hidden>
         <div class="field">
-          <label>Arabic Description (optional override)</label>
+          <label><span class="icon">🇸🇦</span> وصف عربي (اختياري)</label>
           <textarea class="desc-ar" data-i="${i}" placeholder="${escapeHtml(pkg.descClean)}">${escapeHtml(pkg.descAr)}</textarea>
         </div>
         <div class="field">
-          <label>English Description (optional override)</label>
+          <label><span class="icon">🇬🇧</span> وصف إنجليزي (اختياري)</label>
           <textarea class="desc-en" data-i="${i}">${escapeHtml(pkg.descEn)}</textarea>
         </div>
         <div class="field">
-          <label>Social Links (optional override)</label>
+          <label><span class="icon">🌐</span> روابط التواصل (اختياري)</label>
           <div class="social-grid">
             <input class="social-x"    data-i="${i}" placeholder="X: B6_7E" value="${escapeHtml(pkg.social.x || '')}">
-            <input class="social-sn"   data-i="${i}" placeholder="Snapchat" value="${escapeHtml(pkg.social.snapchat || '')}">
-            <input class="social-tg"   data-i="${i}" placeholder="Telegram" value="${escapeHtml(pkg.social.telegram || '')}">
-            <input class="social-ig"   data-i="${i}" placeholder="Instagram" value="${escapeHtml(pkg.social.instagram || '')}">
-            <input class="social-tt"   data-i="${i}" placeholder="TikTok" value="${escapeHtml(pkg.social.tiktok || '')}">
+            <input class="social-sn"   data-i="${i}" placeholder="سناب شات" value="${escapeHtml(pkg.social.snapchat || '')}">
+            <input class="social-tg"   data-i="${i}" placeholder="تيليجرام" value="${escapeHtml(pkg.social.telegram || '')}">
+            <input class="social-ig"   data-i="${i}" placeholder="إنستغرام" value="${escapeHtml(pkg.social.instagram || '')}">
+            <input class="social-tt"   data-i="${i}" placeholder="تيك توك" value="${escapeHtml(pkg.social.tiktok || '')}">
           </div>
         </div>
         <div class="field">
-          <label>Screenshots (${pkg.shots.length})</label>
+          <label><span class="icon">📷</span> لقطات الشاشة (${pkg.shots.length})</label>
           <div class="shots-strip" id="shots-${i}">
             ${pkg.shots.map((s, j) => `
               <div class="shot-thumb">
@@ -1889,15 +1876,35 @@ $('clearBtn').addEventListener('click', () => {
   clearLog();
 });
 
-/* Persist config (except token) in localStorage */
-['owner', 'repo', 'branch'].forEach(id => {
+/* ═══════════════════════════════════════════════════════════
+   PERSIST CONFIG — Token, Owner, Repo, Branch
+   يحفظها في المتصفح ولا تُفقد
+   ═══════════════════════════════════════════════════════════ */
+['token', 'owner', 'repo', 'branch'].forEach(id => {
   const el = $(id);
-  const key = 'rek_' + id;
-  const saved = localStorage.getItem(key);
-  if (saved) el.value = saved;
-  el.addEventListener('input', () => localStorage.setItem(key, el.value));
+  const key = 'rek_persist_' + id;
+  try {
+    const saved = localStorage.getItem(key);
+    if (saved !== null && saved !== '') el.value = saved;
+  } catch (e) { /* localStorage disabled */ }
+
+  // Save on every change
+  const save = () => {
+    try { localStorage.setItem(key, el.value); } catch (e) {}
+  };
+  el.addEventListener('input', save);
+  el.addEventListener('change', save);
+  el.addEventListener('blur', save);
 });
 
+// Also save on unload as a safety net
+window.addEventListener('beforeunload', () => {
+  ['token', 'owner', 'repo', 'branch'].forEach(id => {
+    try { localStorage.setItem('rek_persist_' + id, $(id).value); } catch (e) {}
+  });
+});
+
+/* Initial render */
 renderPackages();
 </script>
 
