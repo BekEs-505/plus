@@ -500,7 +500,7 @@ MD5sum: aafa4a34c97a7308cd74ed9f004b73b6
 SHA1: 6eb9ae58bfff291f9138787356ab8cef081f5420
 SHA256: b7f18bf82a3a36e71cf9edd562355332736fb43c4e5aad22f4b27ebe4d1afa4c
 SHA512: a1390c944516a14163570e01a96b95d7464bdc8612cd530b728727820e8cbd7c9ae6bdd3101a8d4954719a6f770192486c46c93eb80024dde201cbb5936cff50
-Description: WhatsApp Customisation 
+Description: WhatsApp Customisation
  * Incognito when viewing statuses
  * Local viewing of statuses
  * Ghosting messages
@@ -575,7 +575,7 @@ SHA1: bdedf1422eff97f8b268b76c3b9a62190a6f6e53
 SHA256: 33a5d7e9f64a26c3a4d5c80f0b8ad26f8e47664020758742bebc7b4f94f0ad65
 SHA512: dc2b9a0ca36a51f89d07d18126f6e0be13daf85c160ca75d98925f3d969d7a56d5c19ecc9917fe4a8a0bf5c9c5fe92b9b013073ccb80e64a6721ac269d8c8c14
 Description: اداة وظيفتها : حذف الاعلانات من تطبيق طرب
-Name:  Patch 6rb Rootless
+Name: Patch 6rb Rootless
 Author: BekEs - بيكاس
 SileoDepiction: https://bekes-505.github.io/plus/depictions/com.bekes-505.github.io.6rbpatchrootless/depiction.json
 Depiction: https://bekes-505.github.io/plus/depictions/com.bekes-505.github.io.6rbpatchrootless/index.html
@@ -2081,7 +2081,7 @@ SHA512: 1ea551448c73a01741dd6a18d94ece7c0e0a3c92a21237a22bf117e730e7b9288fc7877d
 Description: varClean for Rootless
 Name: varClean
 Author: m1337
-Icon:
+Icon: 
 Support: https://github.com/roothide/RootHideManagerApp
 SileoDepiction: https://bekes-505.github.io/plus/depictions/com.m1337.varclean/depiction.json
 Depiction: https://bekes-505.github.io/plus/depictions/com.m1337.varclean/index.html
@@ -2599,7 +2599,7 @@ Version: 1.0.3-rootless
 Section: System
 Maintainer: Spark
 Installed-Size: 424
-Depends:
+Depends: 
 Filename: ./debs/com.spark.libsparkcolourpicker_1.0.3-rootless_iphoneos-arm64.deb
 Size: 71040
 MD5sum: 2d6f2707d84e95f56a6f52402aa72996
@@ -3487,7 +3487,7 @@ Section: Tweaks
 Maintainer: Elias Limneos <limneoselias@gmail.com>
 Installed-Size: 1476
 Depends: mobilesubstrate, preferenceloader
-Conflicts:  com.hackyouriphone.limneosos, com.pulandres.audiorecorderxs, com.pulandres.callbarxs, com.repo.xarold.com.audiorecorderxs, com.pulandres.bioprotectxs, net.pulandres.nfcwriterx, com.repo.xarold.com.nfcwriterx, com.pulandres.limneosos, com.repo.xarold.com.limneosos
+Conflicts: com.hackyouriphone.limneosos, com.pulandres.audiorecorderxs, com.pulandres.callbarxs, com.repo.xarold.com.audiorecorderxs, com.pulandres.bioprotectxs, net.pulandres.nfcwriterx, com.repo.xarold.com.nfcwriterx, com.pulandres.limneosos, com.repo.xarold.com.limneosos
 Filename: ./debs/net.limneos.voicechangerx-rootless_2.4-136_iphoneos-arm64.deb
 Size: 247934
 MD5sum: d579aaebf322bf0acabcd91bb7e390f9
@@ -3546,11 +3546,6 @@ Homepage: https://theemeraldisle.family
 Description: First made by iPadkid358 - then updated by myself. Change Flex 3 patches into Theos projects using simple terminal commands.
 SileoDepiction: https://bekes-505.github.io/plus/depictions/ru.rj.ftt/depiction.json
 Depiction: https://bekes-505.github.io/plus/depictions/ru.rj.ftt/index.html
-
-- Use 'ftt -?' For a full list of options.
-Name: Flex To Theos
-Depiction: https://Randy-420.GitHub.io/depic/ftt.html
-Author: ipad_kid_Randy420 <ipadkid358@gmail.com, randy.skinner@hotmail.com>
 
 Package: sa.ipapplus.autorepomanager
 Architecture: iphoneos-arm64
@@ -4586,26 +4581,6 @@ Depiction: https://bekes-505.github.io/plus/depictions/xyz.cypwn.translux/index.
 
 Package: xyz.cypwn.trapp
 Architecture: iphoneos-arm64
-Version: 4.8-3683k
-Section: Applications
-Maintainer: CyPwn
-Depends: firmware (>= 15.0), mobilesubstrate, com.opa334.libsandy
-Conflicts: wiki.qaq.trapp.jb
-Filename: ./debs/xyz.cypwn.trapp_4.8-3683k_iphoneos-arm64.deb
-Size: 23307576
-MD5sum: 5e955face243b053ea5e15940eeae149
-SHA1: aeac063883e059198c002ff48ea2949bfb3391e0
-SHA256: 0cbb93f18ad53ba88725617c2a4b4619ef4bcc4b2ca1a72c44e9e3d237850c11
-SHA512: f5f7e1e6d7eb722a68e00da0de1d31ff7b0a416aec9fb094e3ee7714ad3e0c13d8cc63ae92e6f68672e7ea2da827d734c4a5f0fe73ab153ae113db61373bab41
-Description: Record your phone calls like never before.
-Icon: https://repo.cypwn.xyz/packages/TrollRecorderJB-Rootless/icon.png
-Name: TrollRecorder JB
-Author: Lessica
-SileoDepiction: https://bekes-505.github.io/plus/depictions/xyz.cypwn.trapp/depiction.json
-Depiction: https://bekes-505.github.io/plus/depictions/xyz.cypwn.trapp/index.html
-
-Package: xyz.cypwn.trapp
-Architecture: iphoneos-arm64
 Version: 4.8.2-3712k
 Section: Applications
 Maintainer: CyPwn
@@ -4722,3 +4697,25 @@ Icon: https://skitty.xyz/repo/icons/xyz.skitty.ersatz.png
 Author: Skitty
 SileoDepiction: https://bekes-505.github.io/plus/depictions/xyz.skitty.ersatz/depiction.json
 Depiction: https://bekes-505.github.io/plus/depictions/xyz.skitty.ersatz/index.html
+
+Package: xyz.cypwn.alwayslit
+Maintainer: CyPwn
+Depiction: https://repo.cypwn.xyz/depiction/3777
+SileoDepiction: https://repo.cypwn.xyz/sileo_depiction/3777
+Icon: https://repo.cypwn.xyz/packages/AlwaysLit-Rootless/icon.png
+Version: 1.0.0k
+Name: AlwaysLit
+Description: Cool AOD tweak! But MORE...
+Author: whoops
+Section: Tweaks
+Depends: mobilesubstrate (>= 0.9.5000), preferenceloader, firmware (>= 15.0), firmware (<< 18.0)
+Conflicts: dev.stardust.aod, com.whoops.dimsplay, com.whoops.alwayslit
+Replaces: dev.stardust.aod, com.whoops.dimsplay
+Architecture: iphoneos-arm64
+Filename: ./debs/xyz.cypwn.alwayslit_1.0.0k_iphoneos-arm64.deb
+Size: 447168
+MD5sum: 6abc6d025d71027abab6be0aa6174292
+SHA1: f8e37bacfe214d9b9d99286abfd52fb06576ee41
+SHA256: 970560ec1854085d31a0c8aed141c5b5fe56046366adb4d3d8053c60d88b2218
+SileoDepiction: https://BekEs-505.github.io/plus/depictions/xyz.cypwn.alwayslit/depiction.json
+Depiction: https://BekEs-505.github.io/plus/depictions/xyz.cypwn.alwayslit/index.html
